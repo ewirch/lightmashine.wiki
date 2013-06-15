@@ -4,7 +4,7 @@
 * Flackerfreies dimmen
 * Unterstützung mehrerer Karosserien durch ein einzigen Arduino
 * Viel längere Lichtprogramme möglich (Speicherverwaltung verbessert)
-* Lichtprogramme in die Datei `Alichtprogramme.h` verschoben
+* Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
 * Schnelleres Empfänger-Auslesen
 * Geschmeidiger Übergang zwischen Dimm-Stufen.
 * Natürlicherer Helligkeitsverlauf über den Prozentbereich 0-100%. 50% sehen nun auch wie 50% aus, und nicht wie 90%.
@@ -21,5 +21,5 @@ Lightmashine kann nun die anderen Eingangspins des Arduino nutzen um einen besti
 ### Viel längere Lichtprogramme möglich (Speicherverwaltung verbessert)
 Bisher traten komische Probleme auf, wenn Lichtprogramme zu lange wurden. Lightmashine verwendet nun den Falsh-Speicher des Arduino um die Lichtprogramme abzulegen. Dadurch sind nun viel längere Programme möglich. Rund 25KB stehen zur Verfügung, was für rund 14.000 Zeilen reichen dürfte.
 
-### Lichtprogramme in die Datei `Alichtprogramme.h` verschoben
-Zum leichteren Aktualisieren von lightmashine sind die Einstellungen und die Lichtprogramme in die Datei `Alichtprogramme.h` gewandert. Bei Aktualisierung von früheren Versionen auf 1.5, kopiert eure Einstellungen und Lichtprogramme in die Datei `Alichtprogramme.h` hinein. Bei zukünftigen Releases könnt ihr die Datei einfach durch eure Datei überschreiben.
+### Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
+Zum leichteren Aktualisieren von lightmashine sind die Einstellungen und die Lichtprogramme in die Datei `Lichtprogramme.h` gewandert. Bei Aktualisierung von früheren Versionen auf 1.5, kopiert eure Einstellungen und Lichtprogramme in die Datei `Lichtprogramme.h` hinein. Bei zukünftigen Releases könnt ihr die Datei einfach durch eure Datei überschreiben.
