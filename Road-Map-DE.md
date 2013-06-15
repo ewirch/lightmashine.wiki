@@ -1,4 +1,5 @@
-# 1.5
+## 1.5
+
 * Alle Pins dimmbar!
 * Flackerfreies dimmen
 * Unterstützung mehrerer Karosserien durch ein einzigen Arduino
