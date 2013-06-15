@@ -7,7 +7,7 @@
 * Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
 * Schnelleres Empfänger-Auslesen
 * Geschmeidiger Übergang zwischen Dimm-Stufen.
-* Natürlicherer Helligkeitsverlauf über den Prozentbereich 0-100%. 50% sehen nun auch wie 50% aus, und nicht wie 90%.
+
 
 ### Alle Pins dimmbar!
 An nicht PWM Pins wird die Dimmung nun nun softwareseitig so simuliert, wie die PWM Pins das Hardwareseitig machen. Prozentuelle Helligkeitsangaben können nun also bei allen Pins angegeben werden.
