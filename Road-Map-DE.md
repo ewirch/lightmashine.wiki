@@ -13,7 +13,7 @@
 An nicht PWM Pins wird die Dimmung nun nun softwareseitig so simuliert, wie die PWM Pins das Hardwareseitig machen. Prozentuelle Helligkeitsangaben können nun also bei allen Pins angegeben werden.
 
 ### Flackerfreies dimmen
-PWM Pins werden mit einer zu geringen Frequenz vom Arduino aktualisiert. Bei geringen Helligkeiten flackert die LED. Lightmashine löst das Problem, indem nun die Helligkeit an allen Pins softwareseitig simuliert wird. Arduino aktualisiert die LED mit 500Hz, Lightmashine macht es mit 13.000Hz. Die PWM-Funktion des Arduino wird gar nicht mehr verwendet.
+PWM Pins werden mit einer zu geringen Frequenz vom Arduino aktualisiert. Bei geringen Helligkeiten flackert die LED. Lightmashine löst das Problem, indem nun die Helligkeit an allen Pins softwareseitig simuliert wird. Arduino aktualisiert die LED mit 500Hz, Lightmashine macht es mit 10.000Hz. Die PWM-Funktion des Arduino wird gar nicht mehr verwendet.
 
 ### Unterstützung mehrerer Karosserien durch ein einzigen Arduino
 Lightmashine kann nun die anderen Eingangspins des Arduino nutzen um einen bestimmten Satz Lichtprogramme auszuwählen. So könnt ihr den Arduino schnell zwischen Karosserien wechseln und unterschiedliche LED/Lichtprogrammkombinationen verwenden. Siehe Abschnitt "Mehrere Karosserien" in der Dokumentation.
