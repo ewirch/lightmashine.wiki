@@ -94,3 +94,118 @@ Und nun in Programmcode:
  { _, _, _,     _, _, _,},
  { E, E, E,     E, E, E,},
 </pre>
+
+Erinnere Dich an das LED-Mapping von oben. Ganz links blinker, dann weiss, weiss, rechte seite weiss, weiss, und der rechte Blinker. Der Arduino arbeitet diesen Block von oben nach unten ab. Kommt er unten an, fängt er wieder oben an. Zwischen jeder Zeile wartet er die FRAME_PAUSE Millisekunden ab, die Du vorher eingestellt hast. Den Block findest Du in lightmashine.ino ab der Zeile `prog_uchar leds[][PIN_ANZAHL] PROGMEM = {`.
+
+Nun zur Syntax. Die geschweiften Klammern und die Kommas müssen Dich nicht kümmern. Kopiere einfach eine Zeile und verändert sie. Den Unterstrich verwendet man um ein leicht zu erkennendes “LED aus” anzugeben. Das X verwendet man, leicht zu erraten, “LED an”. Die letzte Zeile mit den “E”s ist extrem wichtig um das Programmende zu markieren. Es müssen so viele “E”s da sein, wie LED-Spalten da sind.
+
+### Mehrere Lichtprogramme
+Mehrere Programme werden einfach hintereinander angegeben. Daher ist die E-Zeile wichtig. An der weiß lightmashine wann das nächste Programm beginnt. Hier zwei Programme:
+
+<pre>
+int leds[][PIN_ANZAHL] = {
+/* party */
+ { X, _, _,     _, X, _,},
+ { _, X, _,     _, _, _,},
+ { X, _, _,     _, X, _,},
+ { _, _, _,     _, X, _,},
+ { _, X, _,     _, _, X,},
+ { X, _, _,     _, X, _,},
+ { _, _, _,     X, _, _,},
+ { X, _, _,     _, _, X,},
+ { _, _, X,     _, _, _,},
+ { _, _, _,     _, X, _,},
+ { E, E, E,     E, E, E,},
+ 
+/* flash */
+ { _, _, _,     _, _, _,},
+ { _, X, X,     X, X, _,},
+ { _, _, _,     _, _, _,},
+ { _, X, X,     X, X, _,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { X, _, _,     _, _, X,},
+ { _, _, _,     _, _, _,},
+ { X, _, _,     _, _, X,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { E, E, E,     E, E, E,},
+
+
+ {FIN, FIN, FIN, FIN, FIN, FIN,}
+};
+</pre>
+
+Die FIN-Zeile markiert das endgültige Ende der Program-Liste. Die Zeile darf nicht fehlen, sonst läuft gar nichts. Genauso wie bei der E-Zeile: gleich viele Spalten verwenden!
+
+### Beispiel: Lauflicht Vorne/Hinten synchron, 12 LEDs
+<pre>
+#define PIN_ANZAHL 12
+
+#define FRAME_PAUSE 100
+
+// LEDs sind sind in aufsteigender Reihenfolge an
+// die Pins gelötet. Säulen sind: Vorne Links, 
+// Vorne Rechts, Hinten Links, Hinten Rechts
+int led_pin_mapping[PIN_ANZAHL] =
+ { 2, 3, 4,   5, 6, 7,   8, 9, 10,   11, 12, 13};
+
+int leds[][PIN_ANZAHL] = {
+/* lauflicht synchron */
+ { X, _, _,     _, _, _,   X, _, _,   _, _, _,},
+ { _, X, _,     _, _, _,   _, X, _,   _, _, _,},
+ { _, _, X,     _, _, _,   _, _, X,   _, _, _,},
+ { _, _, _,     X, _, _,   _, _, _,   X, _, _,},
+ { _, _, _,     _, X, _,   _, _, _,   _, X, _,},
+ { _, _, _,     _, _, X,   _, _, _,   _, _, X,},
+ { _, _, _,     _, X, _,   _, _, _,   _, X, _,},
+ { _, _, _,     X, _, _,   _, _, _,   X, _, _,},
+ { _, _, X,     _, _, _,   _, _, X,   _, _, _,},
+ { _, X, _,     _, _, _,   _, X, _,   _, _, _,},
+ { E, E, E,     E, E, E,     E, E, E,     E, E, E,},
+
+ {FIN, FIN, FIN,  FIN, FIN, FIN,  FIN, FIN, FIN,  FIN, FIN, FIN,}
+};
+</pre>
+
+## Einstellung der Funke
+### Sanwa MT-4
+Aktuell wird als Schalter nur der kleine Hebel hinten unterstützt. Als nächstes Feature kommt die Knopf-Unterstützung rein.
+
+Im Menü unter AUX1 (vorausgesetzt Du verwendest AUX1), sicherstellen, dass der Wert auf 0 steht. Dann, unter System -> Key Assign -> Lever, den Wert Funtion auf den gewünschten Kanal stellen (AUX1).
+
+Hebel in Mittelposition bringen. Arduino einschalten.
+**Licht an/aus**: Hebel runter, kurz warten, Hebel zurück in Mittelposition.
+**Nächstes Licht-Programm**: Hebel hoch, kurz warten, zurück in Mittelposition.
+
+
+
+##Fehlersuche
+### error: too many initializers for 'int [X]'
+Die Pin-Anzahl, die bei PIN_ANZAHL angegeben wurde, stimmt nicht mit der Anzahl Spalten von `led_pin_mapping` und `leds` (Licht-Programme) überein.
+
+### error: expected `}' before '{' token
+Eine Zeile vorher fehlt ein Komma.
+
+### error: expected `}' before numeric constant
+In der Zeile fehlt ein Komma.
+
+
+
+## Erweiterte Einstellungen 
+Unter dem Kommentar “Erweiterte Einstellungen” findet sich:
+
+Eingang an dem das Empfänger-Signal reinkommt: SIG_PIN
+
+
+
+
+TODO:
+* Nur noch ein E
+* dimmbare LEDs erklären
+* Kommentare erklären
+* Mehrere Modelle
+* Unterschiedliche Schaltmodi: Hebel, Knopf
+* RECIEVER_MIN, RECIEVER_MAX
+* ACTIVATE_PERIOD
