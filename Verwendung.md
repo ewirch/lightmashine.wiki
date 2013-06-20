@@ -28,7 +28,7 @@ Lightmashine muss man mindestens vier Dinge mitteilen:
 
 Alle drei Einstellungen finden sich in `lightmashine.ino` im Oberen Bereich “Grundeinstellungen”. Die Anzahl der Pins stellst Du über diese Zeile ein:
 
-<pre>#define PIN_ANZAHL 6</pre>
+<pre>#define PIN_ANZAHL 14</pre>
 
 Wenn man alle Ausgänge des UNO verwendet, dann sind es 12 Pins. 
 Die Geschwindigkeit wird darüber gesteuert:
@@ -39,28 +39,50 @@ Einheit ist Millisekunden. Somit: je kleiner, desto schneller. Erstmal kannst Du
 Nun die Pin-Zuordnung:
 
 <pre>
-int led_pin_mapping[PIN_ANZAHL] =
- { 2,  3,  5,      6, 11, 13};
+byte led_pin_mapping[PIN_ANZAHL] =
+ { 0, 1, 2, 3,      4, 5, 6, 7,    8, 9,10,         11,12,13,};
 </pre>
 
 Die Idee ist, dass man sich eine Reihenfolge überlegt in der man die LEDs programmieren will. Z.b.: Vorne links: blinker, weiss,  weiss,  Vorne rechts: weiss, weiss, Blinker. 
 Und dann angibt an welchen Pins diese LEDs angeschlossen sind. Eine sinnvolle Reihenfolge macht es einem später einfacher. Ich habe in `lightmashine.ino` das Mapping mit einem Kommentar ausgestattet, der es verständlicher machen soll:
 
 <pre>
-int led_pin_mapping[PIN_ANZAHL] =
-// Vorne links   Vorne rechts
-//
-// B   w   w       w   w   B
-// l   e   e       e   e   l
-// i   i   i       i   i   i
-// n   s   s       s   s   n
-// k   s   s       s   s   k
-// e                    e
-// r                    r
- { 2,  3,  5,      6, 11, 13};
+byte led_pin_mapping[PIN_ANZAHL] =
+// Vorne links      Vorne rechts   Hinten Links    Hinten Rechts
+// 
+// B  B  w  w       w  w  B  B     A  B  I           I  B  A
+// l  l  e  e       e  e  l  l     u  l  n           n  l  u
+// i  a  i  i       i  i  a  i     s  i  n           n  i  s
+// n  u  s  s       s  s  u  n     s  n  e           e  n  s
+// k     s  s       s  s     k     e  k  n           n  k  e
+// e                         e     n  e                 e  n
+// r                         r        r                 r
+ { 0, 1, 2, 3,      4, 5, 6, 7,    8, 9,10,         11,12,13,};
 </pre>
 
-Hier haben wir die vorderen LEDs, 3 links, 3 rechts, von links nach rechts. An der selben Position werden später die Anweisungen für die LEDs in den Licht-Programmen stehen.
+Und noch mal in einer nicht technischen Ansicht:
+<table>
+ <tr>
+  <td colSpan="4">Vorne links</td>
+  <td colSpan="4">Vorne rechs</td>
+  <td colSpan="3">Hinten links</td>
+  <td colSpan="3">Hinten rechts</td>
+ </tr>
+ <tr>
+   <td>Blinker</td> <td>Blau</td> <td>Weiss</td> <td>Weiss</td>
+   <td>Weiss</td> <td>Weiss</td> <td>Blau</td> <td>Blinker</td>
+   <td>Aussen</td> <td>Blinker</td> <td>Innen</td>
+   <td>Innen</td> <td>Blinker</td> <td>Aussen</td>
+ </tr>
+ <tr>
+   <td>0</td> <td>1</td> <td>2</td> <td>3</td> 
+   <td>4</td> <td>5</td> <td>6</td> <td>7</td> 
+   <td>8</td> <td>9</td> <td>10</td> 
+   <td>11</td> <td>12</td> <td>13</td> 
+ </tr>
+</table>
+
+Hier haben wir die vorderen LEDs (4 links, 4 rechts) von links nach rechts und die hinteren LEDs (3 links, 3 rechts). An der selben Position werden später die Anweisungen für die LEDs in den Licht-Programmen stehen. Der Arduino "weiss" nicht welche LED vorne welche LED hinten ist. Ihm ist es auch egal. Er muss nur wissen welchen PIN er jetzt einschalten soll. D.h. die ganze Festlegung der Reihenfolge ist nur für Dich, damit es Dir leichter fällt die Lichtprogramme zu schreiben.
 
 ## LED Programme erstellen 
 Die Idee ist folgende man gibt welche LEDs leuchten sollen, lässt etwas Zeit verstreichen und gibt an wie die LEDs jetzt leuchten sollen, lässt wieder Zeit verstreichen, und so weiter. Hier einfach mal ein einfaches Beispiel, mit der LED-Konfiguration von oben. Erst mal in Klartext:
