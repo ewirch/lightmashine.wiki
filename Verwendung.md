@@ -42,3 +42,55 @@ Nun die Pin-Zuordnung:
 int led_pin_mapping[PIN_ANZAHL] =
  { 2,  3,  5,      6, 11, 13};
 </pre>
+
+Die Idee ist, dass man sich eine Reihenfolge überlegt in der man die LEDs programmieren will. Z.b.: Vorne links: blinker, weiss,  weiss,  Vorne rechts: weiss, weiss, Blinker. 
+Und dann angibt an welchen Pins diese LEDs angeschlossen sind. Eine sinnvolle Reihenfolge macht es einem später einfacher. Ich habe in `lightmashine.ino` das Mapping mit einem Kommentar ausgestattet, der es verständlicher machen soll:
+
+<pre>
+int led_pin_mapping[PIN_ANZAHL] =
+// Vorne links   Vorne rechts
+//
+// B   w   w       w   w   B
+// l   e   e       e   e   l
+// i   i   i       i   i   i
+// n   s   s       s   s   n
+// k   s   s       s   s   k
+// e                    e
+// r                    r
+ { 2,  3,  5,      6, 11, 13};
+</pre>
+
+Hier haben wir die vorderen LEDs, 3 links, 3 rechts, von links nach rechts. An der selben Position werden später die Anweisungen für die LEDs in den Licht-Programmen stehen.
+
+## LED Programme erstellen 
+Die Idee ist folgende man gibt welche LEDs leuchten sollen, lässt etwas Zeit verstreichen und gibt an wie die LEDs jetzt leuchten sollen, lässt wieder Zeit verstreichen, und so weiter. Hier einfach mal ein einfaches Beispiel, mit der LED-Konfiguration von oben. Erst mal in Klartext:
+* Alles aus
+* die vier weissen LEDs an
+* alles aus
+* weisse wieder an
+* alles aus
+* immer noch aus (macht die pause länger)
+* blinker an
+* alles aus
+* blinker an
+* alles aus
+* immer noch aus
+* immer noch aus
+
+Und nun in Programmcode:
+<pre>
+/* flash */
+ { _, _, _,     _, _, _,},
+ { _, X, X,     X, X, _,},
+ { _, _, _,     _, _, _,},
+ { _, X, X,     X, X, _,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { X, _, _,     _, _, X,},
+ { _, _, _,     _, _, _,},
+ { X, _, _,     _, _, X,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { _, _, _,     _, _, _,},
+ { E, E, E,     E, E, E,},
+</pre>
