@@ -246,9 +246,39 @@ int leds[][PIN_ANZAHL] = {
  { _, _, _,     X, _, _,   _, _, _,   X, _, _,},
  { _, _, X,     _, _, _,   _, _, X,   _, _, _,},
  { _, X, _,     _, _, _,   _, X, _,   _, _, _,},
- { E, E, E,     E, E, E,     E, E, E,     E, E, E,},
+ { PROGRAM_ENDE,},
 
- {FIN, FIN, FIN,  FIN, FIN, FIN,  FIN, FIN, FIN,  FIN, FIN, FIN,}
+ {FIN,}
+};
+</pre>
+
+Das selbe nochmal, nur mit einem leichten Verwisch-Effekt:
+<pre>
+#define PIN_ANZAHL 12
+
+#define FRAME_PAUSE 100
+
+// LEDs sind sind in aufsteigender Reihenfolge an
+// die Pins gelötet. Säulen sind: Vorne Links, 
+// Vorne Rechts, Hinten Links, Hinten Rechts
+int led_pin_mapping[PIN_ANZAHL] =
+ { 2, 3, 4,   5, 6, 7,   8, 9, 10,   11, 12, 13};
+
+int leds[][PIN_ANZAHL] = {
+/* lauflicht synchron */
+ { 100,   0,   0,       0,   0,   0,     100,   0,   0,       0,   0,   0,},
+ {   0, 100,   0,       0,   0,   0,       0, 100,   0,       0,   0,   0,},
+ {   0,   0, 100,       0,   0,   0,       0,   0, 100,       0,   0,   0,},
+ {   0,   0,   0,     100,   0,   0,       0,   0,   0,     100,   0,   0,},
+ {   0,   0,   0,       0, 100,   0,       0,   0,   0,       0, 100,   0,},
+ {   0,   0,   0,       0,   0, 100,       0,   0,   0,       0,   0, 100,},
+ {   0,   0,   0,       0, 100,   0,       0,   0,   0,       0, 100,   0,},
+ {   0,   0,   0,     100,   0,   0,       0,   0,   0,     100,   0,   0,},
+ {   0,   0, 100,       0,   0,   0,       0,   0, 100,       0,   0,   0,},
+ {   0, 100,   0,       0,   0,   0,       0, 100,   0,       0,   0,   0,},
+ { PROGRAM_ENDE,},
+
+ {FIN,}
 };
 </pre>
 
