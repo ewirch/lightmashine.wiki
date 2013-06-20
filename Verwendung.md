@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Einleitung 
 Ich gehe hier davon aus, dass die Arduino Software auf deinem Rechner schon läuft und du Programme auf den Arduino laden kannst. Falls nicht, hier: [Arduino Getting Started](http://arduino.cc/en/Guide/HomePage)
 
