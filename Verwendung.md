@@ -161,7 +161,27 @@ Die FIN-Zeile markiert das endgültige Ende der Program-Liste. Die Zeile darf ni
 Hier könntest Du zum Kapitel "Einstellung der Funke" springen, wenn Du jetzt gleich etwas experementieren möchtest. Oder Du liest das nächste Kapitel, wenn Dich die Zahlen im obigen Programm gewundert haben.
 
 ### LEDs dimmen
-Lightmashine unterstützt nicht nur LED an/aus.
+Lightmashine unterstützt nicht nur LED an/aus. Die Helligkeit aller LEDs kann in Prozent angegeben werden. Die Syntax mit dem Unterstrich (_) und dem X entsprechen dabei 0% und 100% Helligkeit. Genau so könntest Du 0 und 100 angeben. Unterstrich und X sind einfach lesbarer.
+
+### Weicher Dimm-Verlauf
+Lightmashine optimiert den Helligkeitsverlauf zwischen zwei Frames. Soll eine LED von 20% Helligkeit auf 80% Helligkeit umgeschaltet werden, dann wird sie nicht einfach hart auf 80% gestellt, sondern lightmashine blendet die LED sanft von 20% auf 80% hoch. Dieses einfache Licht-Programm macht eine LED langsam hell und dunkel werdend:
+<pre>
+#define PIN_ANZAHL 1
+
+#define FRAME_PAUSE 1000 // 1 Sekunde
+
+byte led_pin_mapping[PIN_ANZAHL] =
+  { 3, };
+
+prog_uchar leds[][PIN_ANZAHL] PROGMEM = {
+ {   0,}
+ { 100,}
+ {  PROGRAM_ENDE},
+
+ { FIN},
+</pre>
+
+
 
 ### Beispiel: Lauflicht Vorne/Hinten synchron, 12 LEDs
 <pre>
