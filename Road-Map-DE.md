@@ -25,3 +25,6 @@ Bisher traten komische Probleme auf, wenn Lichtprogramme zu lange wurden. Lightm
 
 ### Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
 Zum leichteren Aktualisieren von lightmashine sind die Einstellungen und die Lichtprogramme in die Datei `Lichtprogramme.h` gewandert. Bei Aktualisierung von früheren Versionen auf 1.5, kopiert eure Einstellungen und Lichtprogramme in die Datei `Lichtprogramme.h` hinein. Bei zukünftigen Releases könnt ihr die Datei einfach durch eure Datei überschreiben.
+
+## 1.6 (in Entwicklung)
+* Steuerung über Rädchen
