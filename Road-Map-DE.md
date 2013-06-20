@@ -1,5 +1,6 @@
 ## 1.5
 
+* Unterstützung aller 14 Pins des Arduino UNO
 * Alle Pins dimmbar!
 * Flackerfreies dimmen
 * Unterstützung mehrerer Karosserien durch ein einzigen Arduino
@@ -7,6 +8,8 @@
 * Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
 * Geschmeidiger Übergang zwischen Dimm-Stufen.
 
+### Unterstützung aller 14 Pins des Arduino UNO
+Die Pins 0 und 1 sind ebenfalls als Ausgänge nutzbar. Ihr könnt sie ganz normal in der Pin-Map verwenden.
 
 ### Alle Pins dimmbar!
 An nicht PWM Pins wird die Dimmung nun nun softwareseitig so simuliert, wie die PWM Pins das Hardwareseitig machen. Prozentuelle Helligkeitsangaben können nun also bei allen Pins angegeben werden.
