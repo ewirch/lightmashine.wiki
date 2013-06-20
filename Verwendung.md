@@ -83,6 +83,7 @@ Und noch mal in einer nicht technischen Ansicht:
 </table>
 
 Hier haben wir die vorderen LEDs (4 links, 4 rechts) von links nach rechts und die hinteren LEDs (3 links, 3 rechts). An der selben Position werden später die Anweisungen für die LEDs in den Licht-Programmen stehen. Der Arduino "weiss" nicht welche LED vorne welche LED hinten ist. Ihm ist es auch egal. Er muss nur wissen welchen PIN er jetzt einschalten soll. D.h. die ganze Festlegung der Reihenfolge ist nur für Dich, damit es Dir leichter fällt die Lichtprogramme zu schreiben.
+Dass die Pin-Nummern hier aufsteigend sind, ist rein zufällig. Du trägst die Pin-Nummern ein, an denen die gewünschten LEDs angeschlossen sind. Soll Blinker-Links-Vorne in der ersten Spalte stehen, und ist Blinker-Links-Vorne an Pin 7 angeschlossen, dann trägst Du da 7 ein.
 
 ## LED Programme erstellen 
 Die Idee ist folgende man gibt welche LEDs leuchten sollen, lässt etwas Zeit verstreichen und gibt an wie die LEDs jetzt leuchten sollen, lässt wieder Zeit verstreichen, und so weiter. Hier einfach mal ein einfaches Beispiel, mit der LED-Konfiguration von oben. Erst mal in Klartext:
@@ -102,64 +103,65 @@ Die Idee ist folgende man gibt welche LEDs leuchten sollen, lässt etwas Zeit ve
 Und nun in Programmcode:
 <pre>
 /* flash */
- { _, _, _,     _, _, _,},
- { _, X, X,     X, X, _,},
- { _, _, _,     _, _, _,},
- { _, X, X,     X, X, _,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { X, _, _,     _, _, X,},
- { _, _, _,     _, _, _,},
- { X, _, _,     _, _, X,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { E, E, E,     E, E, E,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { _, _, X, X,     X, X, _, _,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { _, _, X, X,     X, X, _, _,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { X, _, _, _,     _, _, _, X,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { X, _, _, _,     _, _, _, X,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ { _, _, _, _,     _, _, _, _,    _, _, _,    _, _, _,},
+ {PROGRAM_ENDE}, 
 </pre>
 
-Erinnere Dich an das LED-Mapping von oben. Ganz links blinker, dann weiss, weiss, rechte seite weiss, weiss, und der rechte Blinker. Der Arduino arbeitet diesen Block von oben nach unten ab. Kommt er unten an, fängt er wieder oben an. Zwischen jeder Zeile wartet er die FRAME_PAUSE Millisekunden ab, die Du vorher eingestellt hast. Den Block findest Du in lightmashine.ino ab der Zeile `prog_uchar leds[][PIN_ANZAHL] PROGMEM = {`.
+Erinnere Dich an das LED-Mapping von oben. Ganz links Blinker, dann Weiss, Weiss, rechte seite Weiss, Weiss, und der rechte Blinker. Der Arduino arbeitet diesen Block von oben nach unten ab. Kommt er unten an, fängt er wieder oben an. Zwischen jeder Zeile wartet er die `FRAME_PAUSE` Millisekunden ab, die Du vorher eingestellt hast. Den Block für das Lichtprogramm findest Du in lightmashine.ino ab der Zeile `prog_uchar leds[][PIN_ANZAHL] PROGMEM = {`.
 
-Nun zur Syntax. Die geschweiften Klammern und die Kommas müssen Dich nicht kümmern. Kopiere einfach eine Zeile und verändert sie. Den Unterstrich verwendet man um ein leicht zu erkennendes “LED aus” anzugeben. Das X verwendet man, leicht zu erraten, “LED an”. Die letzte Zeile mit den “E”s ist extrem wichtig um das Programmende zu markieren. Es müssen so viele “E”s da sein, wie LED-Spalten da sind.
+Nun zur Syntax. Die geschweiften Klammern und die Kommas müssen Dich nicht kümmern. Kopiere einfach eine Zeile und verändert sie. Den Unterstrich verwendet man um ein leicht zu erkennendes “LED aus” anzugeben. Das X verwendet man, leicht zu erraten, “LED an”. Die letzte Zeile mit `{PROGRAM_ENDE},` ist extrem wichtig um das Programmende zu markieren.
 
 ### Mehrere Lichtprogramme
-Mehrere Programme werden einfach hintereinander angegeben. Daher ist die E-Zeile wichtig. An der weiß lightmashine wann das nächste Programm beginnt. Hier zwei Programme:
+Mehrere Programme werden einfach hintereinander angegeben. Daher ist die `PROGRAM_ENDE`-Zeile wichtig. Durch sie weiss lightmashine wann das nächste Programm beginnt. Hier zwei Programme:
 
 <pre>
-int leds[][PIN_ANZAHL] = {
+prog_uchar leds[][PIN_ANZAHL] PROGMEM = {
 /* party */
- { X, _, _,     _, X, _,},
- { _, X, _,     _, _, _,},
- { X, _, _,     _, X, _,},
- { _, _, _,     _, X, _,},
- { _, X, _,     _, _, X,},
- { X, _, _,     _, X, _,},
- { _, _, _,     X, _, _,},
- { X, _, _,     _, _, X,},
- { _, _, X,     _, _, _,},
- { _, _, _,     _, X, _,},
- { E, E, E,     E, E, E,},
+ {  X,  _,  _,  _,      _,  X,  _,  _,       _,  _,  _,      X,  _,  _,},
+ {  X,  _,  X,  _,      _,  _,  X,  _,       X,  _,  _,      _,  _,  X,},
+ {  _,  X,  _,  _,      _,  X,  X,  _,       _,  X,  _,      X,  _,  _,},
+ {  _,  _,  _,  X,      _,  _,  X,  _,       X,  _,  X,      _,  X,  _,},
+ {  X,  X,  _,  X,      X,  X,  _,  _,       X,  _,  _,      X,  _,  _,},
+ {  X,  _,  _,  _,      X,  _,  _,  _,       _,  _,  X,      _,  X,  X,},
+ {  _,  _,  X,  _,      _,  X,  _,  X,       X,  _,  _,      X,  X,  X,},
+ {  X,  X,  _,  X,      X,  _,  _,  _,       _,  _,  X,      _,  _,  _,},
+ {  _,  X,  X,  X,      _,  X,  _,  X,       _,  X,  X,      X,  _,  _,},
+ {  PROGRAM_ENDE},
  
 /* flash */
- { _, _, _,     _, _, _,},
- { _, X, X,     X, X, _,},
- { _, _, _,     _, _, _,},
- { _, X, X,     X, X, _,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { X, _, _,     _, _, X,},
- { _, _, _,     _, _, _,},
- { X, _, _,     _, _, X,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { _, _, _,     _, _, _,},
- { E, E, E,     E, E, E,},
+ {  X,  _,  X,  X,      X,  X,  _,  X,       X,  X,  X,      X,  X,  X,},
+ {  X,  _, 50, 50,     50, 50,  _,  X,       X,  X,  X,      X,  X,  X,},
+ {  _,  _,  X,  X,      X,  X,  _,  _,       X,  _,  X,      X,  _,  X,},
+ {  _,  _, 50, 50,     50, 50,  _,  _,       X,  _,  X,      X,  _,  X,},
+ {  _,  _, 30, 30,     30, 30,  _,  _,       X,  _,  X,      X,  _,  X,},
+ {  X,  _, 10, 10,     10, 10,  _,  X,       X,  X,  X,      X,  X,  X,},
+ {  X,  _,  _,  _,      _,  _,  _,  X,       X,  X,  X,      X,  X,  X,},
+ {  _,  _,  _,  _,      _,  _,  _,  _,       X,  _,  X,      X,  _,  X,},
+ {  _,  _,  _,  _,      _,  _,  _,  _,       X,  _,  X,      X,  _,  X,},
+ {  _,  _,  _,  _,      _,  _,  _,  _,       X,  _,  X,      X,  _,  X,}, 
+ {  PROGRAM_ENDE},
 
-
- {FIN, FIN, FIN, FIN, FIN, FIN,}
+ {FIN}
 };
 </pre>
 
-Die FIN-Zeile markiert das endgültige Ende der Program-Liste. Die Zeile darf nicht fehlen, sonst läuft gar nichts. Genauso wie bei der E-Zeile: gleich viele Spalten verwenden!
+Die FIN-Zeile markiert das endgültige Ende der Program-Liste. Die Zeile darf nicht fehlen, sonst läuft gar nichts.
+
+Hier könntest Du zum Kapitel "Einstellung der Funke" springen, wenn Du jetzt gleich etwas experementieren möchtest. Oder Du liest das nächste Kapitel, wenn Dich die Zahlen im obigen Programm gewundert haben.
+
+### LEDs dimmen
+Lightmashine unterstützt nicht nur LED an/aus.
 
 ### Beispiel: Lauflicht Vorne/Hinten synchron, 12 LEDs
 <pre>
