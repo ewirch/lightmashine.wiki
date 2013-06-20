@@ -5,7 +5,6 @@
 * Unterstützung mehrerer Karosserien durch ein einzigen Arduino
 * Viel längere Lichtprogramme möglich (Speicherverwaltung verbessert)
 * Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
-* Schnelleres Empfänger-Auslesen
 * Geschmeidiger Übergang zwischen Dimm-Stufen.
 
 
