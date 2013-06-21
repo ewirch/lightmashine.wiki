@@ -315,7 +315,6 @@ Eingang an dem das Empfänger-Signal reinkommt: SIG_PIN
 
 
 TODO:
-* Nur noch ein E
 * dimmbare LEDs erklären
 * Kommentare erklären
 * Mehrere Modelle
