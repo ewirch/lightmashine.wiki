@@ -8,6 +8,8 @@
 * Lichtprogramme in die Datei `Lichtprogramme.h` verschoben
 * Geschmeidiger Übergang zwischen Dimm-Stufen.
 
+Bitte [[Umstellung 1.3 nach 1.5]] beachten.
+
 ### Unterstützung aller 14 Pins des Arduino UNO
 Die Pins 0 und 1 sind ebenfalls als Ausgänge nutzbar. Ihr könnt sie ganz normal in der Pin-Map verwenden.
 
