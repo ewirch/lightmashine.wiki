@@ -27,12 +27,12 @@ Lightmashine muss man mindestens vier Dinge mitteilen:
 * die Lichtprogramme
 
 **Bevor** Du in den Inhalt der Dateien abtauchst, eine ganz kurze Einführung zur Syntax, die in den Arduino-Dateien verwendet wird. In den Dateien werden an etlichen Stellen Kommentare verwendet. Kommentare sind nur für den Betrachter. Arduino ignoriert sie komplett. Einzeilige Kommentare werden mit zwei Slashes eingeleitet: `//`. Alles was dahinter kommt, bis Ende der Zeile ist ein Kommentar und wird ignoriert. Beispiel:
-```
+```c
 #define EINE_EINSTELLUNG 7 // dies ist ein Kommentar zur Verdeutlichung
 // ich bin auch ein Kommentar
 ```
 Mehrzeilige Kommentare beginnen mit `/*` und erstrecken sich bis zum nächsten `*/`. Beispiel:
-```
+```C
 #define EINE_EINSTELLUNG 7 /* dies ist ein Kommentar zur Verdeutlichung
 ich bin auch ein Kommentar */
 ```
