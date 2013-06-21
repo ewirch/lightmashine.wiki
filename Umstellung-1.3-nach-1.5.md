@@ -45,3 +45,11 @@ prog_uchar leds[][PIN_ANZAHL] PROGMEM = {
  {FIN},
 };
 ```
+
+### pwmPins weg
+Die Einstellung
+```
+byte pwmPins[] = {3, 5, 6, 9, 10, 11, 0xFF};
+```
+Ist raus geflogen. Da sie aber nicht dokumentiert war, wird es eh niemand bemerken. ;)
+
