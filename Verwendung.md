@@ -161,10 +161,10 @@ Die FIN-Zeile markiert das endgültige Ende der Program-Liste. Die Zeile darf ni
 Hier könntest Du zum Kapitel "Einstellung der Funke" springen, wenn Du jetzt gleich etwas experementieren möchtest. Oder Du liest das nächste Kapitel, wenn Dich die Zahlen im obigen Programm gewundert haben.
 
 ### LEDs dimmen
-Lightmashine unterstützt nicht nur LED an/aus. Die Helligkeit aller LEDs kann in Prozent angegeben werden. Die Syntax mit dem Unterstrich (_) und dem X entsprechen dabei 0% und 100% Helligkeit. Genau so könntest Du 0 und 100 angeben. Unterstrich und X sind einfach lesbarer.
+Lightmashine unterstützt nicht nur LED an/aus. Die Helligkeit aller LEDs kann in Prozent angegeben werden. Die Syntax mit dem Unterstrich `_` und dem `X` entsprechen dabei 0% und 100% Helligkeit. Genau so könntest Du 0 und 100 angeben. Unterstrich und `X` sind einfach lesbarer.
 
 ### Weicher Dimm-Verlauf
-Lightmashine optimiert den Helligkeitsverlauf zwischen zwei Frames. Soll eine LED von 20% Helligkeit auf 80% Helligkeit umgeschaltet werden, dann wird sie nicht einfach hart auf 80% gestellt, sondern lightmashine blendet die LED sanft von 20% auf 80% hoch. Dieses einfache Licht-Programm macht eine LED, die langsam hell und dunkel wird:
+Lightmashine optimiert den Helligkeitsverlauf zwischen zwei Frames. Soll eine LED von 20% Helligkeit auf 80% Helligkeit umgeschaltet werden, dann wird sie nicht einfach hart auf 80% gestellt, sondern lightmashine blendet die LED sanft von 20% auf 80% hoch. Dieses einfache Licht-Programm steuert eine LED, die langsam hell und dunkel wird:
 <pre>
 #define PIN_ANZAHL 1
 
@@ -176,49 +176,49 @@ byte led_pin_mapping[PIN_ANZAHL] =
 prog_uchar leds[][PIN_ANZAHL] PROGMEM = {
  {   0,}
  { 100,}
- {  PROGRAM_ENDE},
+ { PROGRAM_ENDE},
 
  { FIN},
 </pre>
 
-In dem Programm sind mit Absicht nicht der Unterstrich und das X verwendet worden. Manchmal möchte man doch nicht einen weichen Verlauf haben. Manchmal möchte man harte Schaltvorgänge. Hier macht lightmashine enie Unterscheidung zwischen _ / 0 und X / 100. Ist der nächste Wert in einem Frame eine Prozentangabe (Zahl) wird die LED sanft überblendet. Ist der nächste Wert ein Unterstrich oder eine X wird die LED sofort aus bzw. an gemacht. Hier, z.B. wird eine LED sanft heller und geht abrupt aus:
+In dem Programm sind mit Absicht nicht der Unterstrich und das X verwendet worden. Manchmal möchte man doch nicht einen weichen Verlauf haben. Manchmal möchte man harte Schaltvorgänge. Hier macht lightmashine enie Unterscheidung zwischen `_` / `0` und `X` / `100`. Ist der nächste Wert in einem Frame eine Prozentangabe (Zahl) wird die LED sanft überblendet. Ist der nächste Wert ein Unterstrich oder eine X wird die LED sofort aus bzw. an gemacht. Hier, z.B. wird eine LED sanft heller und geht abrupt aus:
 
-<pre>
+```
  {   0,}
- {  50,}
- { 100,}
- {   _,}
- {  PROGRAM_ENDE},
-</pre>
+ {  50,}  // <-- von 0 auf 50 überblenden
+ { 100,}  // <-- von 50 auf 100 überblenden
+ {   _,}  // <-- abrupt aus
+ { PROGRAM_ENDE},
+```
 
 Hier das selbe nochmal, nur dass die LED zum Schluss ausgeblendet wird:
-<pre>
+```
  {   0,}
  {  50,}
  { 100,}
  {   0,}
- {  PROGRAM_ENDE},
-</pre>
+ { PROGRAM_ENDE},
+```
 
 Das selbe mit dem X. Sofort an, weich ausblenden:
 <pre>
- {   0,}
- {   X,}
- {  PROGRAM_ENDE},
+ {  0,}
+ {  X,}
+ { PROGRAM_ENDE},
 </pre>
 
 Weich einblenden, weich ausblenden:
 <pre>
- {   0,}
- {   X,}
- {  PROGRAM_ENDE},
+ {  0,}
+ {  X,}
+ { PROGRAM_ENDE},
 </pre>
 
 Sofort an, sofort aus:
 <pre>
- {   _,}
- {   X,}
- {  PROGRAM_ENDE},
+ {  _,}
+ {  X,}
+ { PROGRAM_ENDE},
 </pre>
 
 
