@@ -13,6 +13,8 @@ Einen Empfänger-Kanal auswählen und die Leitungen folgend verbinden:
 
 Falls kein Empfänger-Kanal mehr frei ist, kann man auch ausschließlich die Plus und Minus Leitungen von einem belegten Kanal abgreifen. Ohne die Signal-Leitung geht es auch. Dann kann aber das Licht nicht über die Funke gesteuert werden.
 
+Der Signal-Pin und GND sollte mit einem 150kOhm Widerstand verbunden werden, um die Signalqualität zu erhöhen. Sonst können Störungen auftreten, und Lightmashine diese als Befehl misinterpretieren.
+
 ## Software
 Lightmashine herunter laden: [lightmashine-1.5](https://github.com/ewirch/lightmashine/archive/lightmashine-v1.5.zip), entpacken und `lightmashine.ino` (im Ordner lightmashine) mit der Arduino Software öffnen.
 
