@@ -26,7 +26,28 @@ Lightmashine muss man mindestens vier Dinge mitteilen:
 * an welchen Pins sind LEDs angeschlossen
 * die Lichtprogramme
 
-Alle drei Einstellungen finden sich in `lightmashine.ino` im Oberen Bereich “Grundeinstellungen”. Die Anzahl der Pins stellst Du über diese Zeile ein:
+**Bevor** Du in den Inhalt der Dateien abtauchst, eine ganz kurze Einführung zur Syntax, die in den Arduino-Dateien verwendet wird. In den Dateien werden an etlichen Stellen Kommentare verwendet. Kommentare sind nur für den Betrachter. Arduino ignoriert sie komplett. Einzeilige Kommentare werden mit zwei Slashes eingeleitet: `//`. Alles was dahinter kommt, bis Ende der Zeile ist ein Kommentar und wird ignoriert. Beispiel:
+```
+#define EINE_EINSTELLUNG 7 // dies ist ein Kommentar zur Verdeutlichung
+// ich bin auch ein Kommentar
+```
+Mehrzeilige Kommentare beginnen mit `/*` und erstrecken sich bis zum nächsten `*/`. Beispiel:
+```
+#define EINE_EINSTELLUNG 7 /* dies ist ein Kommentar zur Verdeutlichung
+ich bin auch ein Kommentar */
+```
+Häufig werden Mehrzeilige Kommentare verwendet um einen Textblock zu schreiben. Etwa so:
+```
+/*
+** Hier kommt ein erklärender Text,
+** der genau beschreibt, wie das
+** Nachfolgende verwendet werden soll.
+*/
+#define NACHFOLGENDE 3
+```
+So, nun ab zum Code:
+
+Alle drei Einstellungen finden sich in `Lichtprogramme.h` im Oberen Bereich “Grundeinstellungen”. Die Anzahl der Pins stellst Du über diese Zeile ein:
 
 <pre>#define PIN_ANZAHL 14</pre>
 
@@ -179,6 +200,7 @@ prog_uchar leds[][PIN_ANZAHL] PROGMEM = {
  { PROGRAM_ENDE},
 
  { FIN},
+};
 </pre>
 
 In dem Programm sind mit Absicht nicht der Unterstrich und das X verwendet worden. Manchmal möchte man doch nicht einen weichen Verlauf haben. Manchmal möchte man harte Schaltvorgänge. Hier macht lightmashine enie Unterscheidung zwischen `_` / `0` und `X` / `100`. Ist der nächste Wert in einem Frame eine Prozentangabe (Zahl) wird die LED sanft überblendet. Ist der nächste Wert ein Unterstrich oder eine X wird die LED sofort aus bzw. an gemacht. Hier, z.B. wird eine LED sanft heller und geht abrupt aus:
@@ -315,7 +337,6 @@ Eingang an dem das Empfänger-Signal reinkommt: SIG_PIN
 
 
 TODO:
-* dimmbare LEDs erklären
 * Kommentare erklären
 * Mehrere Modelle
 * Unterschiedliche Schaltmodi: Hebel, Knopf
