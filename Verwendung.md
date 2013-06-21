@@ -14,7 +14,7 @@ Einen Empfänger-Kanal auswählen und die Leitungen folgend verbinden:
 Falls kein Empfänger-Kanal mehr frei ist, kann man auch ausschließlich die Plus und Minus Leitungen von einem belegten Kanal abgreifen. Ohne die Signal-Leitung geht es auch. Dann kann aber das Licht nicht über die Funke gesteuert werden.
 
 ## Software
-Lightmashine herunter laden: [lightmashine-1.5](https://github.com/ewirch/lightmashine/archive/lightmashine-v1.5.zip), entpacken und lightmashine.ino (im Ordner lightmashine) mit der Arduino Software öffnen.
+Lightmashine herunter laden: [lightmashine-1.5](https://github.com/ewirch/lightmashine/archive/lightmashine-v1.5.zip), entpacken und `lightmashine.ino` (im Ordner lightmashine) mit der Arduino Software öffnen.
 
 ## Schnellstart
 Versuche gleich lightmashine auf deinen Arduino zu laden. Wenn er an Strom und LEDs angeschlossen ist, sollte gleich schon was blinken. 
@@ -65,7 +65,7 @@ byte led_pin_mapping[PIN_ANZAHL] =
 </pre>
 
 Die Idee ist, dass man sich eine Reihenfolge überlegt in der man die LEDs programmieren will. Z.b.: Vorne links: blinker, weiss,  weiss,  Vorne rechts: weiss, weiss, Blinker. 
-Und dann angibt an welchen Pins diese LEDs angeschlossen sind. Eine sinnvolle Reihenfolge macht es einem später einfacher. Ich habe in `lightmashine.ino` das Mapping mit einem Kommentar ausgestattet, der es verständlicher machen soll:
+Und dann angibt an welchen Pins diese LEDs angeschlossen sind. Eine sinnvolle Reihenfolge macht es einem später einfacher. Ich habe in `Lichtprogramme.h` das Mapping mit einem Kommentar ausgestattet, der es verständlicher machen soll:
 
 <pre>
 byte led_pin_mapping[PIN_ANZAHL] =
@@ -139,7 +139,7 @@ Und nun in Programmcode:
  {PROGRAM_ENDE}, 
 </pre>
 
-Erinnere Dich an das LED-Mapping von oben. Ganz links Blinker, dann Weiss, Weiss, rechte seite Weiss, Weiss, und der rechte Blinker. Der Arduino arbeitet diesen Block von oben nach unten ab. Kommt er unten an, fängt er wieder oben an. Zwischen jeder Zeile wartet er die `FRAME_PAUSE` Millisekunden ab, die Du vorher eingestellt hast. Den Block für das Lichtprogramm findest Du in lightmashine.ino ab der Zeile `prog_uchar leds[][PIN_ANZAHL] PROGMEM = {`.
+Erinnere Dich an das LED-Mapping von oben. Ganz links Blinker, dann Weiss, Weiss, rechte seite Weiss, Weiss, und der rechte Blinker. Der Arduino arbeitet diesen Block von oben nach unten ab. Kommt er unten an, fängt er wieder oben an. Zwischen jeder Zeile wartet er die `FRAME_PAUSE` Millisekunden ab, die Du vorher eingestellt hast. Den Block für das Lichtprogramm findest Du in `Lichtprogramme.h` ab der Zeile `prog_uchar leds[][PIN_ANZAHL] PROGMEM = {`.
 
 Nun zur Syntax. Die geschweiften Klammern und die Kommas müssen Dich nicht kümmern. Kopiere einfach eine Zeile und verändert sie. Den Unterstrich verwendet man um ein leicht zu erkennendes “LED aus” anzugeben. Das X verwendet man, leicht zu erraten, “LED an”. Die letzte Zeile mit `{PROGRAM_ENDE},` ist extrem wichtig um das Programmende zu markieren.
 
@@ -304,6 +304,20 @@ int leds[][PIN_ANZAHL] = {
 };
 </pre>
 
+### Steuerung von Lightmashine über die Funke
+Falls Du das Signal-Kabel an den Arduino angebunden hast, kannst Du Lichtprogramme umschalten und Lightmashine an/aus schalten. Lightmashine unterstützt dabei zwei mögliche Steuerungsmodi:
+* Steuerung per Hebel (Funke überträgt je nach Hebelposition -100%-0%-100% an den Empfänger)
+* Steuerung per Knopf (Funke überträgt bei Knopf gedrückt 100%, bei Knopf losgelassen 0%)
+
+In beiden Fällen muss man Lightmashine den Pin mitteilen, an dem die Signalleitung des Empfängers angeschlossen ist:
+```
+// Der Pin, an dem der Empfaenger angeschlossen ist.
+#define SIG_PIN A0
+```
+
+
+
+
 ## Einstellung der Funke
 ### Sanwa MT-4
 Aktuell wird als Schalter nur der kleine Hebel hinten unterstützt. Als nächstes Feature kommt die Knopf-Unterstützung rein.
@@ -337,7 +351,6 @@ Eingang an dem das Empfänger-Signal reinkommt: SIG_PIN
 
 
 TODO:
-* Kommentare erklären
 * Mehrere Modelle
 * Unterschiedliche Schaltmodi: Hebel, Knopf
 * RECIEVER_MIN, RECIEVER_MAX
