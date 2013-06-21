@@ -37,7 +37,7 @@ Mehrzeilige Kommentare beginnen mit `/*` und erstrecken sich bis zum nächsten `
 ich bin auch ein Kommentar */
 ```
 Häufig werden Mehrzeilige Kommentare verwendet um einen Textblock zu schreiben. Etwa so:
-```
+```c
 /*
 ** Hier kommt ein erklärender Text,
 ** der genau beschreibt, wie das
