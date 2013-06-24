@@ -317,6 +317,8 @@ In beiden Fällen muss man Lightmashine den Pin mitteilen, an dem die Signalleit
 #define SIG_PIN A0
 ```
 
+Nachfolgend beschreibe ich auch die Einstellung der Funke. Falls Deine Funke nicht aufgeführt ist und Du es erfolgreich zum Laufen gebracht hast, schick mir die Beschreibung, ich werde es übernehmen.
+
 ### Steuerung per Hebel
 Wenn du einen freien Hebel an deiner Funke hast und diesen Verwenden möchtest, stelle die Einstellung `SWITCH_TYPE` (in `Lichtprogramme.h`) auf 1:
 ```
@@ -347,7 +349,7 @@ Stelle die Einstellung `SWITCH_TYPE` so ein:
 #### Einstellung der Funke: Sanwa MT-4
 Die Sanwa MT-4 hat zwei frei programmierbare Knöpfe. Der eine befindet sich direkt über dem Daumen: Sw2. Und der andere unter dem Daumen, wenn man den Daumen nach oben hält: Sw1. Wähle einen. Ich beschreibe die Einstellung für Sw2 und Kanal AUX1. Für Sw1 ist das Vorgehen genau so.
 
-Im Menü `System -> Key Assign -> Switch`, die Zeile mit SW2 auswählen, und für `Function` AUX1 auswählen. Für `MODE` den Wert `PUSH` auswählen. Dieser legt fest, dass die Funke nur so lange einen anderen Wert übermittelt, solange der Knopf gedrückt wird. Dann zurück ins Hauptmenü und das Menü `AUX1` auswählen. Den Knopf Sw2 drücken und gedrückt halten. Nun das Wählrad zum "auswählen" drücken und den Wert auf 100 stellen. Wählrad zum Bestätigen noch mal drücken. Sw2 loslassen. Nun müsste der Wert 0 angezeigt werden. Wenn Du Sw2 gedrückt hälst der Wert 100.
+Im Menü `System -> Key Assign -> Switch`, die Zeile mit SW2 auswählen, und für `Function` AUX1 auswählen. Für `MODE` den Wert `PUSH` auswählen. Dieser legt fest, dass die Funke nur so lange einen anderen Wert übermittelt, solange der Knopf gedrückt wird. Dann zurück ins Hauptmenü und das Menü `AUX1` auswählen. Den Knopf Sw2 drücken und gedrückt halten. Nun das Wählrad zum "auswählen" drücken und den Wert auf 100 stellen. Wählrad zum Bestätigen noch mal drücken. Sw2 loslassen. Nun müsste der Wert 0 angezeigt werden. Wenn Du Sw2 gedrückt hältst der Wert 100.
 
 
 ##Fehlersuche
@@ -365,13 +367,18 @@ In der Zeile fehlt ein Komma.
 ## Erweiterte Einstellungen 
 Unter dem Kommentar “Erweiterte Einstellungen” findet sich:
 
-Eingang an dem das Empfänger-Signal reinkommt: SIG_PIN
+### RECIEVER_MIN, RECIEVER_MAX
+Die Signalwerte, die der Empfänger für Mindest- und Maximal-Wert übermittelt.
+* RECIEVER_MIN
+* RECIEVER_MAX
+Falls Lightmashine gar nicht oder falsch auf die Befehle per Funke reagiert, könnte es sein, dass Dein Empfänger andere Werte an den Arduino überträgt als den, den ich zum Testen verwendet habe. Falls Du Dich mit Arduino-Programmierung auskennst, miss die Werte (`pulseIn()`) und stelle sie hier ein.
+
+### ACTIVATE_PERIOD
+Zeitraum in Millisekunden. Dieser wird verwendet um festzulegen ab welcher Dauer, und wie Lightmashine den über die Funke übertragenen Befehl interpretiert.
+* **Bei Hebel-Steuerung**: Hebel muss länger als dieser Wert in Position gehalten werden, damit Lightmashine das als Befehl erkennt.
+* **Bei Knopf-Steuerung**: Knopf länger als dieser Wert gedrückt: Licht an/aus. Knopf kürzer als der Wert gedrückt: nächstes Lichtprogramm.
 
 
-
-
-TODO:
+## TODO
 * Mehrere Modelle
-* Unterschiedliche Schaltmodi: Hebel, Knopf
-* RECIEVER_MIN, RECIEVER_MAX
-* ACTIVATE_PERIOD
+
