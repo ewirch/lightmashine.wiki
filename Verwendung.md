@@ -306,30 +306,48 @@ int leds[][PIN_ANZAHL] = {
 };
 </pre>
 
-### Steuerung von Lightmashine über die Funke
+## Steuerung von Lightmashine über die Funke
 Falls Du das Signal-Kabel an den Arduino angebunden hast, kannst Du Lichtprogramme umschalten und Lightmashine an/aus schalten. Lightmashine unterstützt dabei zwei mögliche Steuerungsmodi:
 * Steuerung per Hebel (Funke überträgt je nach Hebelposition -100%-0%-100% an den Empfänger)
 * Steuerung per Knopf (Funke überträgt bei Knopf gedrückt 100%, bei Knopf losgelassen 0%)
 
-In beiden Fällen muss man Lightmashine den Pin mitteilen, an dem die Signalleitung des Empfängers angeschlossen ist:
+In beiden Fällen muss man Lightmashine den Pin mitteilen, an dem die Signalleitung des Empfängers angeschlossen ist (siehe `Lightprogramme.h`):
 ```
 // Der Pin, an dem der Empfaenger angeschlossen ist.
 #define SIG_PIN A0
 ```
 
+### Steuerung per Hebel
+Wenn du einen freien Hebel an deiner Funke hast und diesen Verwenden möchtest, stelle die Einstellung `SWITCH_TYPE` (in `Lichtprogramme.h`) auf 1:
+```
+#define SWITCH_TYPE 1
+```
+Die Steuerung per Hebel geht so:
 
+Hebel runter, kurz warten, Hebel zurück in Mittelposition: **Licht an/aus**.
 
+Hebel hoch, kurz warten, zurück in Mittelposition: **Nächstes Licht-Programm**.
 
-## Einstellung der Funke
-### Sanwa MT-4
-Aktuell wird als Schalter nur der kleine Hebel hinten unterstützt. Als nächstes Feature kommt die Knopf-Unterstützung rein.
+Wichtig ist, dass die Funke bei Betätigung des Hebels die Werte `-100% / 0% / 100%` übermittelt.
 
-Im Menü unter AUX1 (vorausgesetzt Du verwendest AUX1), sicherstellen, dass der Wert auf 0 steht. Dann, unter System -> Key Assign -> Lever, den Wert Funtion auf den gewünschten Kanal stellen (AUX1).
+#### Einstellung der Funke: Sanwa MT-4
+Die Sanwa MT-4 hat einen kleinen Hebel hinten. Dieser kann dazu verwendet werden. Ich gehe in der Beschreibung davon aus, dass Du am Empfänger den Kanal AUX1 gewählt hast. Unter `System -> Key Assign -> Lever`, den Wert `Function` auf den Kanal AUX1 stellen. Den Wert `TWEAK(H)` auf 100 stellen, den Wert `TWEAK(L)` auf -100. Dann zurück im Hauptmenü unter `AUX1`, sicherstellen, dass der Wert auf 0 steht.  Hebel in Mittelposition bringen. Dann Arduino einschalten. Falls der Hebel nicht in Mittelposition ist, wenn Du den Arduino einschaltest, dann liest Lightmashine den Hebelwert, als hättest Du den Hebel gerade in diese Position geschoben. War der Hebel also unten, dann wird Lightmashine aus gehen (oder an gehen, wenn es vorher aus war).
 
-Hebel in Mittelposition bringen. Arduino einschalten.
-**Licht an/aus**: Hebel runter, kurz warten, Hebel zurück in Mittelposition.
-**Nächstes Licht-Programm**: Hebel hoch, kurz warten, zurück in Mittelposition.
+### Steuerung per Knopf
+Hast Du einen frei programmierbaren Knopf an deiner Funke, kannst du diesen benutzen. Die Steuerung geht so:
 
+Knopf lange gerückt halten: **Licht an/aus**.
+Knopf kurz gedrückt halten: **Nächstes Licht-Programm**.
+
+Stelle die Einstellung `SWITCH_TYPE` so ein:
+```
+#define SWITCH_TYPE 2
+```
+
+#### Einstellung der Funke: Sanwa MT-4
+Die Sanwa MT-4 hat zwei frei programmierbare Knöpfe. Der eine befindet sich direkt über dem Daumen: Sw2. Und der andere unter dem Daumen, wenn man den Daumen nach oben hält: Sw1. Wähle einen. Ich beschreibe die Einstellung für Sw2 und Kanal AUX1. Für Sw1 ist das Vorgehen genau so.
+
+Im Menü `System -> Key Assign -> Switch`, die Zeile mit SW2 auswählen, und für `Function` AUX1 auswählen. Für `MODE` den Wert `PUSH` auswählen. Dieser legt fest, dass die Funke nur so lange einen anderen Wert übermittelt, solange der Knopf gedrückt wird. Dann zurück ins Hauptmenü und das Menü `AUX1` auswählen. Den Knopf Sw2 drücken und gedrückt halten. Nun das Wählrad zum "auswählen" drücken und den Wert auf 100 stellen. Wählrad zum Bestätigen noch mal drücken. Sw2 loslassen. Nun müsste der Wert 0 angezeigt werden. Wenn Du Sw2 gedrückt hälst der Wert 100.
 
 
 ##Fehlersuche
