@@ -16,7 +16,7 @@ Falls kein Empfänger-Kanal mehr frei ist, kann man auch ausschließlich die Plu
 Der Signal-Pin und GND sollte mit einem 150kOhm Widerstand verbunden werden, um die Signalqualität zu erhöhen. Sonst können Störungen auftreten, und Lightmashine diese als Befehl misinterpretieren.
 
 ## Software
-Lightmashine herunter laden: [lightmashine-1.5](https://github.com/ewirch/lightmashine/archive/lightmashine-v1.5.zip), entpacken und `lightmashine.ino` (im Ordner lightmashine) mit der Arduino Software öffnen.
+Lightmashine herunter laden: [lightmashine-1.5.1](https://github.com/ewirch/lightmashine/archive/lightmashine-v1.5.1.zip), entpacken und `lightmashine.ino` (im Ordner lightmashine) mit der Arduino Software öffnen.
 
 ## Schnellstart
 Versuche gleich lightmashine auf deinen Arduino zu laden. Wenn er an Strom und LEDs angeschlossen ist, sollte gleich schon was blinken. 
