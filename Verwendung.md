@@ -1,4 +1,23 @@
 ## Hardware
+### Teile-Liste
+Neben einem Arduino benötigst Du für eine komplette Lichtsteuerung folgendes:
+* LEDs. In Anzahl und Farbe wie's beliebt.
+* Widerstände
+* Stiftleisten
+* Draht. Sehr praktisch ist [Lackdraht](http://www.conrad.de/ce/de/product/605125/Kupferlackdraht-CUL-Draht-Durchmesser-035-mm-1-Pckg-Block).
+* Und zum Befestigen des Arduino entweder Klettband oder eine eigens angefertigte Platine, die dann in die Karo eingeklebt wird. Dazu später mehr.
+
+Die Widerstände braucht man als Vorwiderstände. Je nach Bauart benötigt eine LED unterschiedliche Spannungen. Die Betriebsspannung ist normal in den Artikeldaten genannt. Der Arduino UNO liefert an seinen Ausgängen konstant 5V. Damit die LEDs nicht durchbrennen werden Sie mit einem Vorwiderstand geschützt. Die Berechnung des genauen Vorwiderstands ist eine komplizierte Sache. Aber zum Glück gibt es Webseiten, die einem das abnehmen: [led-rechner.de](http://www.led-rechner.de/)
+
+Stiftleisten sehen so aus: [Stiftleiste 32 Pole](http://www.conrad.de/ce/de/product/393492/Stiftleiste-RM-254-gerade-10120511-BKL-Electronic-Inhalt-1-St). Je nachdem wie Du den Arduino befestigen willst benötigst Du die Stiftleisten hier:
+* Befestigung mit Klettband: Du lötest die LEDs direkt an die Stiftleisten. Die Stiftleisten steckst Du in deinen Arduino sobald Du in in der Karo befestigt hast. Die Widerstände musst Du irgendwie zwischen Stiftleiste und LED unterbringen.
+* Befestigung über Shield (also die gefertigte Platine): Stiftleisten in Platine löten. Platine in Karo kleben. Arduino kann dann einfach auf die Platine aufgesteckt werden.
+
+Ein fertiges Platinenlayout für Arduino UNO findet sich im lightmashine ZIP-Archiv unter dem Namen `lightmashine-shield.fzz`. Sofware zum Bearbeiten des Layouts gibt's hier: [fritzing.org](http://fritzing.org). Platine zum Fertigen bestellen kann man hier: [fab.fritzing.org](http://fab.fritzing.org). Die Widerstände können auf der Platine verlötet werden.
+
+
+
+### Empfänger-Signal-Leitung anschließen
 Einen Empfänger-Kanal auswählen und die Leitungen folgend verbinden:
 
 <table>
