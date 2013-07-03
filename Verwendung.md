@@ -11,9 +11,9 @@ Die Widerstände braucht man als Vorwiderstände. Je nach Bauart benötigt eine 
 
 Stiftleisten sehen so aus: [Stiftleiste 32 Pole](http://www.conrad.de/ce/de/product/393492/Stiftleiste-RM-254-gerade-10120511-BKL-Electronic-Inhalt-1-St). Je nachdem wie Du den Arduino befestigen willst benötigst Du die Stiftleisten hier:
 * Befestigung mit Klettband: Du lötest die LEDs direkt an die Stiftleisten. Die Stiftleisten steckst Du in deinen Arduino sobald Du in in der Karo befestigt hast. Die Widerstände musst Du irgendwie zwischen Stiftleiste und LED unterbringen.
-* Befestigung über Shield (also die gefertigte Platine): Stiftleisten in Platine löten. Platine in Karo kleben. Arduino kann dann einfach auf die Platine aufgesteckt werden.
+* Befestigung über Shield (also die gefertigte Platine): Stiftleisten in Platine löten. Platine in Karo kleben. Arduino kann dann einfach auf die Platine aufgesteckt werden. Die Widerstände können auf der Platine verlötet werden.
 
-Ein fertiges Platinenlayout für Arduino UNO findet sich im lightmashine ZIP-Archiv unter dem Namen `lightmashine-shield.fzz`. Sofware zum Bearbeiten des Layouts gibt's hier: [fritzing.org](http://fritzing.org). Platine zum Fertigen bestellen kann man hier: [fab.fritzing.org](http://fab.fritzing.org). Die Widerstände können auf der Platine verlötet werden.
+Ein fertiges Platinenlayout für Arduino UNO findet sich im lightmashine ZIP-Archiv unter dem Namen `lightmashine-shield.fzz`. Sofware zum Bearbeiten des Layouts gibt's hier: [fritzing.org](http://fritzing.org). Platine zum Fertigen bestellen kann man hier: [fab.fritzing.org](http://fab.fritzing.org). 
 
 
 
