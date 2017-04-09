@@ -1,4 +1,1 @@
-Ich gehe hier davon aus, dass die Arduino Software auf deinem Rechner schon läuft und du Programme auf den Arduino laden kannst. Falls nicht, hier: [http://arduino.cc/en/Guide/HomePage Arduino Getting Started]
-
-# [[Road Map DE|Road Map]]
-# [[Verwendung]]
+ 
